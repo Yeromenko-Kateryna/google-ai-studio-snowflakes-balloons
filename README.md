@@ -1,190 +1,146 @@
 # Snowflakes and Balloons Effects
 
-Interactive frontend application built with Google AI Studio, React and TypeScript.
+Interactive frontend application featuring controlled snowflake and balloon animation sequences built with React and TypeScript.
 
-This project demonstrates how AI-generated applications can be created, customized, deployed and managed using Google AI Studio and Google Cloud Run.
+Created with Google AI Studio assistance, the project demonstrates component-based UI design, state-driven interactions, timed animation effects, responsive layout, and local Vite execution.
 
----
+## Tech Stack
 
-## Project Goal
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Motion
+- Lucide React
+- Node.js and npm
+- Git and GitHub
+- Google AI Studio (development context)
 
-The goal of this project is to gain hands-on experience with:
+## Application Overview
 
-* Google AI Studio
-* Prompt Engineering
-* React applications
-* TypeScript development
-* Google Cloud Run
-* Git and GitHub workflow
+The application presents a dashboard-style simulation control interface. Users can start the snowflake and balloon effects independently or trigger both effects together. Each effect has its own five-second countdown and active/standby state.
 
-The project covers:
+## Features
 
-* AI-assisted frontend generation
-* Interactive user interfaces
-* Animation effects
-* Cloud deployment
-* Source code management
-* Application publishing
+- Snowflake animation effect
+- Balloon animation effect
+- Independent controls for each effect
+- Simultaneous activation of both effects
+- Five-second countdown timers
+- Dynamic active/standby UI state
+- Randomized particle positioning and movement
+- Responsive layout
+- Reusable React effect components
+- Motion-based animations
 
----
+## Implementation Structure
 
-## Technologies
+- `App.tsx` manages UI controls, countdown state, and conditional effect rendering.
+- `SnowflakeEffect.tsx` generates and renders snowflake animations.
+- `BalloonEffect.tsx` generates and renders balloon animations.
+- `types.ts` defines the shared animation-data interfaces.
 
-* React
-* TypeScript
-* Vite
-* Google AI Studio
-* Google Cloud Run
-* Git
-* GitHub
-* npm
+## Snowflake Effect
 
----
+The snowflake sequence generates 50 animated elements. Position, size, duration, delay, horizontal sway, opacity, and rotation are randomized. The elements animate from above the viewport to below it.
 
-## Architecture
+## Balloon Effect
+
+The balloon sequence generates 35 animated elements. Position, size, duration, delay, horizontal movement, rotation, and colour palette vary per element. The elements animate upward from below the viewport.
+
+## Interaction Flow
 
 ```text
 User
-    │
-    ▼
-Google AI Studio
-    │
-    ▼
-React Application
-    │
-    ▼
-Cloud Run Deployment
+  │
+  ▼
+React Control Interface
+  │
+  ├── Trigger Snowflakes
+  │       └── SnowflakeEffect
+  │
+  ├── Trigger Balloons
+  │       └── BalloonEffect
+  │
+  └── Trigger Both
+          ├── SnowflakeEffect
+          └── BalloonEffect
 ```
 
----
-
-## Application Features
-
-The application provides:
-
-* Snowflake animation effect
-* Balloon animation effect
-* Interactive control panel
-* Countdown timer
-* Responsive layout
-* Professional dashboard interface
-
----
-
-## Snowflakes Effect
-
-The Snowflakes button activates:
-
-* Medium-sized snowflakes
-* Top-to-bottom animation
-* Randomized movement
-* 5-second duration
-
----
-
-## Balloons Effect
-
-The Balloons button activates:
-
-* Medium-sized balloons
-* Bottom-to-top animation
-* Floating movement
-* 5-second duration
-
----
+The application runs entirely in the browser and does not require a backend service for its current functionality.
 
 ## Application Screenshot
 
-![Application Screenshot](docs/screenshots/app.png)
+![Snowflakes and Balloons application](docs/screenshots/app.png)
 
----
+## Google AI Studio Context
 
-## Cloud Run Deployment
+Google AI Studio was used as part of the original development workflow. The repository contains the resulting React and TypeScript implementation, which can be reviewed and executed independently as a standard Vite frontend project.
 
-The project was successfully deployed to Google Cloud Run using Google AI Studio.
+The current application does not make runtime Gemini API requests.
 
-Deployment included:
+## Deployment Context
 
-* Application build
-* Cloud Run publishing
-* Public endpoint generation
-* Deployment verification
+The repository does not maintain Cloud Run infrastructure or deployment configuration. It should be treated primarily as the source implementation of the frontend application.
 
-The deployment was later removed according to the laboratory cleanup instructions.
-
----
-
-## Running Locally
-
-Install dependencies:
+## Run Locally
 
 ```bash
 npm install
-```
-
-Run application:
-
-```bash
 npm run dev
 ```
 
-Open:
+Open [http://localhost:3000](http://localhost:3000).
 
-```text
-http://localhost:3000
+To validate TypeScript and create a production build:
+
+```bash
+npm run lint
+npm run build
 ```
-
----
 
 ## Repository Structure
 
 ```text
-google-ai-studio-snowflakes-balloons
-│
-├── src/
-│   ├── components/
-│   │   ├── BalloonEffect.tsx
-│   │   └── SnowflakeEffect.tsx
-│   │
-│   ├── App.tsx
-│   ├── main.tsx
-│   ├── index.css
-│   └── types.ts
-│
-├── docs/
-│   └── screenshots/
-│       └── app.png
-│
-├── metadata.json
-├── package.json
-├── package-lock.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
+src/
+├── components/
+│   ├── BalloonEffect.tsx
+│   └── SnowflakeEffect.tsx
+├── App.tsx
+├── index.css
+├── main.tsx
+└── types.ts
 ```
 
----
+## Engineering Practices Demonstrated
 
-## Learning Outcomes
+- Component-based React implementation
+- TypeScript interfaces for animation data
+- Separation of animation responsibilities
+- State-driven UI behaviour
+- Effect lifecycle management with React hooks
+- Randomized animation parameters
+- Responsive interface composition
+- Local TypeScript validation
+- Git-based source control
 
-Through this project I gained practical experience with:
+## What I Learned
 
-* Google AI Studio
-* Prompt Engineering
-* React applications
-* TypeScript development
-* Cloud deployment
-* Cloud Run services
-* Git version control
-* GitHub workflow
+- How to work with an AI-assisted application development workflow
+- How to review and customize generated React and TypeScript code
+- How to structure interactive frontend behaviour with React components
+- How to manage timed UI state with React hooks
+- How to implement randomized visual effects with Motion
+- How to run and validate a generated application independently from its original AI development environment
 
----
+## Project Status
 
-## Future Improvements
+Completed supporting portfolio project.
 
-* Custom animation duration
-* Adjustable particle size
-* Additional animation effects
-* Theme customization
-* Mobile optimization
-* Enhanced user controls
+Current scope includes a React and TypeScript frontend, independent and combined animation controls, five-second countdown state, randomized animation behaviour, a responsive control interface, reusable effect components, local Vite execution, and TypeScript validation.
+
+## Author
+
+Kateryna Yeromenko
+
+GitHub: [Yeromenko-Kateryna](https://github.com/Yeromenko-Kateryna)
